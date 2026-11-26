@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>СтудияЗвука — студия звукозаписи</title>
+<style>
+  :root {
+    --bg: #0b0e1a; --mantle: #080a14; --surface: #161c33; --surface2: #1e2745;
+    --text: #edf1ff; --sub: #98a3cc; --blue: #5b8cff; --green: #34d399; --yellow: #fbbf24;
+    --violet: #7c5cff; --cyan: #22d3ee;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: var(--mantle); padding: 16px 40px; display: flex; align-items: center; gap: 12px;
+           position: sticky; top: 0; border-bottom: 1px solid var(--surface); z-index: 10; }
+  header::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+                   background: linear-gradient(90deg, var(--violet), var(--cyan)); }
+  .logo { width: 34px; height: 34px; border-radius: 10px; color: #fff; font-weight: 700;
+          background: linear-gradient(135deg, var(--violet), var(--cyan));
+          display: flex; align-items: center; justify-content: center; font-size: 17px; }
+  header h1 { font-size: 20px; }
+  nav { margin-left: auto; display: flex; gap: 20px; }
+  nav a { color: var(--sub); text-decoration: none; font-size: 14px; }
+  nav a:hover { color: var(--text); }
+  .hero { padding: 90px 40px; max-width: 1100px; margin: 0 auto; }
+  .hero h2 { font-size: 42px; margin-bottom: 16px;
+             background: linear-gradient(90deg, #a78bfa, #f471b5, #22d3ee);
+             -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero p { color: var(--sub); font-size: 18px; max-width: 640px; margin-bottom: 28px; }
+  .btn { display: inline-block; background: linear-gradient(90deg, var(--violet), var(--cyan));
+         color: #fff; padding: 12px 26px; border-radius: 10px; text-decoration: none; font-weight: 600; }
+  .btn:hover { filter: brightness(1.15); }
+  .btn.alt { background: var(--surface); color: var(--text); margin-left: 10px; }
+  section { max-width: 1100px; margin: 0 auto; padding: 40px; }
+  section h3 { font-size: 26px; margin-bottom: 20px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .card { background: var(--mantle); border: 1px solid var(--surface); border-radius: 12px; padding: 18px;
+          transition: border-color .2s, transform .2s; }
+  .card:hover { border-color: var(--violet); transform: translateY(-2px); }
+  .card b { display: block; margin-bottom: 6px; }
+  .card .price { color: var(--green); font-weight: 600; margin-top: 8px; display: block; }
+  .card small { color: var(--sub); }
+  .info { background: var(--mantle); border: 1px solid var(--surface); border-radius: 12px; padding: 22px; }
+  .info dt { color: var(--sub); font-size: 13px; }
+  .info dd { margin: 0 0 12px; }
+  .rating { font-size: 28px; color: var(--yellow); }
+  footer { text-align: center; color: var(--sub); padding: 30px; border-top: 1px solid var(--surface); font-size: 13px; }
+  #status { font-size: 12px; color: var(--sub); margin-left: auto; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">♪</div>
+  <h1>СтудияЗвука</h1>
+  <span id="status">…</span>
+  <nav>
+    <a href="#rooms">Залы</a>
+    <a href="#services">Услуги</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h2>Запишите свой звук<br>в профессиональной студии</h2>
+  <p>Студия звукозаписи в Магнитогорске: 5 залов от репетиционной до контрольной,
+     сведение и мастеринг, запись подкастов и рекламы. Бронируйте удобное время
+     и оплачивайте онлайн через приложение «СтудияЗвука».</p>
+  <a class="btn" id="downloadBtn" href="#">Скачать приложение</a>
+  <a class="btn alt" href="#rooms">Посмотреть залы</a>
+</div>
+
+<section id="rooms">
+  <h3>Залы</h3>
+  <div class="cards" id="roomsList"></div>
+</section>
+
+<section id="services">
+  <h3>Услуги</h3>
+  <div class="cards" id="servicesList"></div>
+</section>
+
+<section id="reviews">
+  <h3>Отзывы клиентов</h3>
+  <div class="info">
+    <div class="rating" id="ratingStars">☆☆☆☆☆</div>
+    <div id="ratingText" style="margin-top:6px">Загрузка…</div>
+  </div>
+</section>
+
+<section id="contacts">
+  <h3>Контакты</h3>
+  <dl class="info">
+    <dt>Адрес</dt><dd>г. Магнитогорск, пр. Ленина, 27</dd>
+    <dt>Телефон</dt><dd>+7 (3519) 55-44-33</dd>
+    <dt>Режим работы</dt><dd>ежедневно 09:00–21:00</dd>
+  </dl>
+</section>
+
+<footer>© 2026 СтудияЗвука · Студия звукозаписи · Магнитогорск</footer>
+
+<script>
+// ============================================================
+// НАСТРОЙКА SUPABASE (заполняется один раз):
+//   SUPABASE_URL      — https://<ваш-проект>.supabase.co
+//   SUPABASE_ANON_KEY — публичный anon key (Settings → API)
+//   DOWNLOAD_URL      — ссылка на zip приложения
+//                       (Supabase Storage, бакет downloads)
+// ============================================================
+const SUPABASE_URL = 'https://ichpfjzewvlihogjaycy.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_CeXTslys4lBbPvDLeMs_wA_x4Ha9Ylr';
+const DOWNLOAD_URL = SUPABASE_URL + '/storage/v1/object/public/downloads/StudioFlow.zip';
+
+const API = SUPABASE_URL + '/rest/v1';
+const HEADERS = { 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY };
+
+function esc(s) { const d = document.createElement('div'); d.textContent = s ?? ''; return d.innerHTML; }
+
+async function loadRooms() {
+  const el = document.getElementById('roomsList');
+  try {
+    const res = await fetch(API + '/rooms?select=name,capacity,hourly_rate&is_active=eq.true&order=name', { headers: HEADERS });
+    const items = await res.json();
+    el.innerHTML = items.map(r => `
+      <div class="card">
+        <b>${esc(r.name)}</b>
+        <small>Вместимость: ${r.capacity ?? '—'} чел.</small>
+        <span class="price">${Number(r.hourly_rate ?? 0).toLocaleString('ru-RU')} ₽/час</span>
+      </div>`).join('') || '<p>Нет данных</p>';
+  } catch { el.innerHTML = '<p>Сервер недоступен</p>'; }
+}
+
+async function loadServices() {
+  const el = document.getElementById('servicesList');
+  try {
+    const res = await fetch(API + '/services?select=name,description,price&is_active=eq.true&order=name', { headers: HEADERS });
+    const items = await res.json();
+    el.innerHTML = items.map(s => `
+      <div class="card">
+        <b>${esc(s.name)}</b>
+        <small>${esc(s.description ?? '')}</small>
+        <span class="price">${Number(s.price ?? 0).toLocaleString('ru-RU')} ₽</span>
+      </div>`).join('') || '<p>Нет данных</p>';
+  } catch { el.innerHTML = '<p>Сервер недоступен</p>'; }
+}
+
+async function loadReviews() {
+  try {
+    const res = await fetch(API + '/reviews?select=rating&order=created_at.desc&limit=200', { headers: HEADERS });
+    const items = await res.json();
+    const avg = items.length ? items.reduce((a, r) => a + (r.rating || 0), 0) / items.length : 0;
+    const full = Math.round(avg);
+    document.getElementById('ratingStars').textContent = '★'.repeat(full) + '☆'.repeat(5 - full);
+    document.getElementById('ratingText').textContent = items.length
+      ? `${avg.toFixed(1)} из 5 — на основе ${items.length} отзывов`
+      : 'Отзывов пока нет';
+  } catch { document.getElementById('ratingText').textContent = 'Сервер недоступен'; }
+}
+
+function loadDownload() {
+  const btn = document.getElementById('downloadBtn');
+  if (SUPABASE_URL.includes('YOUR-PROJECT')) btn.style.display = 'none';
+  else btn.href = DOWNLOAD_URL;
+}
+
+async function health() {
+  try {
+    const res = await fetch(API + '/', { headers: HEADERS });
+    document.getElementById('status').textContent = res.ok ? 'онлайн' : 'офлайн';
+  } catch {
+    document.getElementById('status').textContent = 'офлайн';
+  }
+}
+
+loadRooms(); loadServices(); loadReviews(); loadDownload(); health();
+</script>
+</body>
+</html>
