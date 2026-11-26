@@ -8,38 +8,33 @@
   :root {
     --bg: #0b0e1a; --mantle: #080a14; --surface: #161c33; --surface2: #1e2745;
     --text: #edf1ff; --sub: #98a3cc; --blue: #5b8cff; --green: #34d399; --yellow: #fbbf24;
-    --violet: #7c5cff; --cyan: #22d3ee;
+    --violet: #7c5cff; --cyan: #22d3ee; --red: #ff5c7a;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { font-family: "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-  header { background: var(--mantle); padding: 16px 40px; display: flex; align-items: center; gap: 12px;
-           position: sticky; top: 0; border-bottom: 1px solid var(--surface); z-index: 10; }
+  header { background: var(--mantle); padding: 14px 40px; display: flex; align-items: center; gap: 12px;
+           position: sticky; top: 0; border-bottom: 1px solid var(--surface); z-index: 10; flex-wrap: wrap; }
   header::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
                    background: linear-gradient(90deg, var(--violet), var(--cyan)); }
-  .logo { width: 34px; height: 34px; border-radius: 10px; color: #fff; font-weight: 700;
+  .logo { width: 34px; height: 34px; border-radius: 10px; color: #fff; font-weight: 700; flex: none;
           background: linear-gradient(135deg, var(--violet), var(--cyan));
           display: flex; align-items: center; justify-content: center; font-size: 17px; }
   header h1 { font-size: 20px; }
-  nav { margin-left: auto; display: flex; gap: 20px; }
-  nav a { color: var(--sub); text-decoration: none; font-size: 14px; }
+  nav { margin-left: auto; display: flex; gap: 18px; overflow-x: auto; }
+  nav a { color: var(--sub); text-decoration: none; font-size: 14px; white-space: nowrap; }
   nav a:hover { color: var(--text); }
-  .hero { padding: 90px 40px; max-width: 1100px; margin: 0 auto; }
-  .hero h2 { font-size: 42px; margin-bottom: 16px;
+  #status { font-size: 12px; color: var(--sub); }
+  .hero { padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
+  .hero h2 { font-size: 42px; margin-bottom: 16px; line-height: 1.2;
              background: linear-gradient(90deg, #a78bfa, #f471b5, #22d3ee);
              -webkit-background-clip: text; background-clip: text; color: transparent; }
   .hero p { color: var(--sub); font-size: 18px; max-width: 640px; margin-bottom: 28px; }
   .btn { display: inline-block; background: linear-gradient(90deg, var(--violet), var(--cyan));
-         color: #fff; padding: 12px 26px; border-radius: 10px; text-decoration: none; font-weight: 600; }
+         color: #fff; padding: 13px 28px; border-radius: 10px; text-decoration: none; font-weight: 600;
+         border: none; cursor: pointer; font-size: 15px; }
   .btn:hover { filter: brightness(1.15); }
   .btn.alt { background: var(--surface); color: var(--text); margin-left: 10px; }
   .dl-note { display: block; color: var(--sub); font-size: 13px; margin-top: 10px; }
-  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-  .step { background: var(--mantle); border: 1px solid var(--surface); border-radius: 12px; padding: 20px; position: relative; }
-  .step .num { width: 34px; height: 34px; border-radius: 50%; font-weight: 700; color: #fff;
-               background: linear-gradient(135deg, var(--violet), var(--cyan));
-               display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
-  .step b { display: block; margin-bottom: 6px; }
-  .step p { color: var(--sub); font-size: 14px; }
   section { max-width: 1100px; margin: 0 auto; padding: 40px; }
   section h3 { font-size: 26px; margin-bottom: 20px; }
   .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
@@ -53,8 +48,45 @@
   .info dt { color: var(--sub); font-size: 13px; }
   .info dd { margin: 0 0 12px; }
   .rating { font-size: 28px; color: var(--yellow); }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .step { background: var(--mantle); border: 1px solid var(--surface); border-radius: 12px; padding: 20px; }
+  .step .num { width: 34px; height: 34px; border-radius: 50%; font-weight: 700; color: #fff;
+               background: linear-gradient(135deg, var(--violet), var(--cyan));
+               display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
+  .step b { display: block; margin-bottom: 6px; }
+  .step p { color: var(--sub); font-size: 14px; }
+  /* Занятость: сетка залы × часы */
+  .occ-wrap { overflow-x: auto; }
+  table.occ { border-collapse: collapse; min-width: 640px; width: 100%; }
+  table.occ th, table.occ td { border: 1px solid var(--surface); padding: 8px 4px; font-size: 12px; text-align: center; }
+  table.occ th { background: var(--mantle); color: var(--sub); font-weight: 600; }
+  table.occ td.busy { background: linear-gradient(135deg, var(--violet), var(--cyan)); color: #fff; font-weight: 600; }
+  table.occ td.free { background: var(--mantle); color: var(--sub); }
+  /* Форма регистрации */
+  .regform { background: var(--mantle); border: 1px solid var(--surface); border-radius: 12px; padding: 22px; max-width: 620px; }
+  .regform .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .regform label { display: block; color: var(--sub); font-size: 12px; margin: 12px 0 4px; }
+  .regform input { width: 100%; background: var(--surface); border: 1px solid var(--surface2); border-radius: 8px;
+                   color: var(--text); padding: 10px 12px; font-size: 14px; }
+  .regform input:focus { outline: none; border-color: var(--violet); }
+  .regform .btn { margin-top: 18px; width: 100%; }
+  #regMsg { margin-top: 12px; font-size: 13px; }
   footer { text-align: center; color: var(--sub); padding: 30px; border-top: 1px solid var(--surface); font-size: 13px; }
-  #status { font-size: 12px; color: var(--sub); margin-left: auto; }
+
+  /* Телефон */
+  @media (max-width: 760px) {
+    header { padding: 12px 16px; }
+    header h1 { font-size: 17px; }
+    nav { width: 100%; margin-left: 0; gap: 14px; padding-top: 8px; }
+    .hero { padding: 46px 20px; }
+    .hero h2 { font-size: 28px; }
+    .hero p { font-size: 15px; }
+    section { padding: 26px 16px; }
+    section h3 { font-size: 20px; }
+    .cards { grid-template-columns: 1fr; }
+    .btn.alt { margin-left: 0; margin-top: 10px; }
+    .regform .row { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
@@ -63,9 +95,12 @@
   <h1>СтудияЗвука</h1>
   <span id="status">…</span>
   <nav>
+    <a href="#install">Скачать</a>
     <a href="#rooms">Залы</a>
+    <a href="#occupancy">Занятость</a>
     <a href="#services">Услуги</a>
     <a href="#reviews">Отзывы</a>
+    <a href="#register">Регистрация</a>
     <a href="#contacts">Контакты</a>
   </nav>
 </header>
@@ -73,10 +108,10 @@
 <div class="hero">
   <h2>Запишите свой звук<br>в профессиональной студии</h2>
   <p>Студия звукозаписи в Магнитогорске: 5 залов от репетиционной до контрольной,
-     сведение и мастеринг, запись подкастов и рекламы. Бронируйте удобное время
-     и оплачивайте онлайн через приложение «СтудияЗвука».</p>
+     сведение и мастеринг, запись подкастов и рекламы. Посмотрите занятость залов,
+     зарегистрируйтесь — и бронируйте через приложение «СтудияЗвука».</p>
   <a class="btn" id="downloadBtn" href="#">⬇ Скачать для Windows</a>
-  <span class="dl-note" id="dlNote">бесплатно · ZIP 86 МБ · без установки</span>
+  <span class="dl-note">бесплатно · ZIP 86 МБ · без установки</span>
   <a class="btn alt" href="#rooms">Посмотреть залы</a>
 </div>
 
@@ -110,6 +145,15 @@
   <div class="cards" id="roomsList"></div>
 </section>
 
+<section id="occupancy">
+  <h3>Занятость залов</h3>
+  <p style="color:var(--sub);margin-bottom:14px">Выберите дату — увидите, какой зал и когда занят. Свободное время бронируется в приложении или по телефону.</p>
+  <input type="date" id="occDate" style="background:var(--surface);border:1px solid var(--surface2);border-radius:8px;color:var(--text);padding:9px 12px;font-size:14px;margin-bottom:14px">
+  <div class="occ-wrap info" style="padding:14px" id="occWrap">
+    <p style="color:var(--sub)">Загрузка…</p>
+  </div>
+</section>
+
 <section id="services">
   <h3>Услуги</h3>
   <div class="cards" id="servicesList"></div>
@@ -120,6 +164,27 @@
   <div class="info">
     <div class="rating" id="ratingStars">☆☆☆☆☆</div>
     <div id="ratingText" style="margin-top:6px">Загрузка…</div>
+  </div>
+</section>
+
+<section id="register">
+  <h3>Регистрация</h3>
+  <p style="color:var(--sub);margin-bottom:14px">Создайте учётную запись клиента — после подтверждения администратором сможете войти в приложение, бронировать и оплачивать онлайн.</p>
+  <div class="regform">
+    <div class="row">
+      <div><label>Фамилия *</label><input id="rLast" placeholder="Иванов"></div>
+      <div><label>Имя *</label><input id="rFirst" placeholder="Алексей"></div>
+    </div>
+    <div class="row">
+      <div><label>Телефон</label><input id="rPhone" placeholder="+7 (999) 123-45-67" inputmode="tel"></div>
+      <div><label>Эл. почта</label><input id="rEmail" placeholder="name@example.com" inputmode="email"></div>
+    </div>
+    <div class="row">
+      <div><label>Логин *</label><input id="rLogin" placeholder="например, alex.ivanov" autocomplete="off"></div>
+      <div><label>Пароль *</label><input id="rPass" type="password" placeholder="от 6 символов"></div>
+    </div>
+    <button class="btn" id="regBtn">Зарегистрироваться</button>
+    <div id="regMsg"></div>
   </div>
 </section>
 
@@ -136,11 +201,7 @@
 
 <script>
 // ============================================================
-// НАСТРОЙКА SUPABASE (заполняется один раз):
-//   SUPABASE_URL      — https://<ваш-проект>.supabase.co
-//   SUPABASE_ANON_KEY — публичный anon key (Settings → API)
-//   DOWNLOAD_URL      — ссылка на zip приложения
-//                       (Supabase Storage, бакет downloads)
+// Данные — из облачной базы Supabase (всегда онлайн).
 // ============================================================
 const SUPABASE_URL = 'https://ichpfjzewvlihogjaycy.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_CeXTslys4lBbPvDLeMs_wA_x4Ha9Ylr';
@@ -193,9 +254,88 @@ async function loadReviews() {
 }
 
 function loadDownload() {
-  const btn = document.getElementById('downloadBtn');
-  if (SUPABASE_URL.includes('YOUR-PROJECT')) btn.style.display = 'none';
-  else btn.href = DOWNLOAD_URL;
+  document.getElementById('downloadBtn').href = DOWNLOAD_URL;
+}
+
+// ---- Занятость залов ----
+const HOURS = [9,10,11,12,13,14,15,16,17,18,19,20];
+
+async function loadOccupancy(dateStr) {
+  const wrap = document.getElementById('occWrap');
+  wrap.innerHTML = '<p style="color:var(--sub)">Загрузка…</p>';
+  const next = new Date(dateStr + 'T00:00:00'); next.setDate(next.getDate() + 1);
+  const toStr = next.toISOString().slice(0, 10);
+  try {
+    const res = await fetch(API + '/v_room_occupancy?select=room_name,start_time,end_time' +
+      '&start_time=gte.' + dateStr + 'T00:00:00&start_time=lt.' + toStr + 'T00:00:00', { headers: HEADERS });
+    const items = await res.json();
+
+    const roomsRes = await fetch(API + '/rooms?select=name&is_active=eq.true&order=name', { headers: HEADERS });
+    const rooms = (await roomsRes.json()).map(r => r.name);
+
+    let html = '<table class="occ"><tr><th>Зал</th>' +
+      HOURS.map(h => '<th>' + h + ':00</th>').join('') + '</tr>';
+
+    for (const room of rooms) {
+      html += '<tr><th style="text-align:left">' + esc(room) + '</th>';
+      for (const h of HOURS) {
+        const busy = items.some(b => {
+          const s = new Date(b.start_time), e = new Date(b.end_time);
+          const hs = new Date(dateStr + 'T00:00:00'); hs.setHours(h);
+          return s < new Date(hs.getTime() + 3600000) && e > hs;
+        });
+        html += busy ? '<td class="busy">занято</td>' : '<td class="free">—</td>';
+      }
+      html += '</tr>';
+    }
+    html += '</table>';
+    wrap.innerHTML = html;
+  } catch {
+    wrap.innerHTML = '<p style="color:var(--sub)">Не удалось загрузить занятость</p>';
+  }
+}
+
+function initOccupancy() {
+  const inp = document.getElementById('occDate');
+  const today = new Date();
+  inp.value = today.getFullYear() + '-' + String(today.getMonth()+1).padStart(2,'0') + '-' + String(today.getDate()).padStart(2,'0');
+  inp.addEventListener('change', () => loadOccupancy(inp.value));
+  loadOccupancy(inp.value);
+}
+
+// ---- Регистрация ----
+async function register() {
+  const msg = document.getElementById('regMsg');
+  msg.style.color = 'var(--sub)';
+  msg.textContent = 'Отправка…';
+
+  const body = {
+    p_last_name: document.getElementById('rLast').value.trim(),
+    p_first_name: document.getElementById('rFirst').value.trim(),
+    p_phone: document.getElementById('rPhone').value.trim(),
+    p_email: document.getElementById('rEmail').value.trim(),
+    p_login: document.getElementById('rLogin').value.trim(),
+    p_password: document.getElementById('rPass').value
+  };
+
+  try {
+    const res = await fetch(API + '/rpc/register_client', {
+      method: 'POST', headers: { ...HEADERS, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    });
+    const answer = (await res.json()).toString();
+    if (answer === 'ok') {
+      msg.style.color = 'var(--green)';
+      msg.textContent = 'Заявка отправлена! Дождитесь подтверждения администратором — после этого вход в приложение станет доступен.';
+      for (const id of ['rLast','rFirst','rPhone','rEmail','rLogin','rPass']) document.getElementById(id).value = '';
+    } else {
+      msg.style.color = 'var(--red)';
+      msg.textContent = answer.replace(/^error:\s*/, '');
+    }
+  } catch {
+    msg.style.color = 'var(--red)';
+    msg.textContent = 'Не удалось отправить — проверьте интернет и попробуйте ещё раз.';
+  }
 }
 
 async function health() {
@@ -207,7 +347,8 @@ async function health() {
   }
 }
 
-loadRooms(); loadServices(); loadReviews(); loadDownload(); health();
+document.getElementById('regBtn').addEventListener('click', register);
+loadRooms(); loadServices(); loadReviews(); loadDownload(); initOccupancy(); health();
 </script>
 </body>
 </html>
