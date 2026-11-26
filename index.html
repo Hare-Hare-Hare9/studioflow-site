@@ -166,7 +166,7 @@ function loadDownload() {
 
 async function health() {
   try {
-    const res = await fetch(API + '/', { headers: HEADERS });
+    const res = await fetch(API + '/rooms?select=name&limit=1', { headers: HEADERS });
     document.getElementById('status').textContent = res.ok ? 'онлайн' : 'офлайн';
   } catch {
     document.getElementById('status').textContent = 'офлайн';
