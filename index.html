@@ -258,31 +258,40 @@ function loadDownload() {
 }
 
 // ---- Занятость залов ----
+const STUDIO_TZ = '+05:00';
 const HOURS = [9,10,11,12,13,14,15,16,17,18,19,20];
+function pad2(n) { return String(n).padStart(2, '0'); }
+function parseStudioDate(s) {
+  return new Date(/([+-]\d\d:\d\d|Z)$/.test(s) ? s : s + STUDIO_TZ);
+}
 
 async function loadOccupancy(dateStr) {
   const wrap = document.getElementById('occWrap');
   wrap.innerHTML = '<p style="color:var(--sub)">Загрузка…</p>';
   const next = new Date(dateStr + 'T00:00:00'); next.setDate(next.getDate() + 1);
-  const toStr = next.toISOString().slice(0, 10);
+  const toStr = next.getFullYear() + '-' + pad2(next.getMonth() + 1) + '-' + pad2(next.getDate());
+  const dayStart = parseStudioDate(dateStr + 'T00:00:00');
   try {
     const res = await fetch(API + '/v_room_occupancy?select=room_name,start_time,end_time' +
       '&start_time=gte.' + dateStr + 'T00:00:00&start_time=lt.' + toStr + 'T00:00:00', { headers: HEADERS });
     const items = await res.json();
+    if (!Array.isArray(items)) throw new Error('occupancy is not a list');
 
     const roomsRes = await fetch(API + '/rooms?select=name&is_active=eq.true&order=name', { headers: HEADERS });
     const rooms = (await roomsRes.json()).map(r => r.name);
 
-    let html = '<table class="occ"><tr><th>Зал</th>' +
+    let html = '<p style="color:var(--sub);margin-bottom:10px">Броней за выбранный день: ' + items.length + '</p>';
+    html += '<table class="occ"><tr><th>Зал</th>' +
       HOURS.map(h => '<th>' + h + ':00</th>').join('') + '</tr>';
 
     for (const room of rooms) {
       html += '<tr><th style="text-align:left">' + esc(room) + '</th>';
       for (const h of HOURS) {
+        const hs = new Date(dayStart.getTime() + h * 3600000);
+        const he = new Date(hs.getTime() + 3600000);
         const busy = items.some(b => {
-          const s = new Date(b.start_time), e = new Date(b.end_time);
-          const hs = new Date(dateStr + 'T00:00:00'); hs.setHours(h);
-          return s < new Date(hs.getTime() + 3600000) && e > hs;
+          const s = parseStudioDate(b.start_time), e = parseStudioDate(b.end_time);
+          return s < he && e > hs;
         });
         html += busy ? '<td class="busy">занято</td>' : '<td class="free">—</td>';
       }
