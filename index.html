@@ -290,6 +290,7 @@ async function loadOccupancy(dateStr) {
         const hs = new Date(dayStart.getTime() + h * 3600000);
         const he = new Date(hs.getTime() + 3600000);
         const busy = items.some(b => {
+          if (b.room_name !== room) return false;
           const s = parseStudioDate(b.start_time), e = parseStudioDate(b.end_time);
           return s < he && e > hs;
         });
